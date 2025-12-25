@@ -8,7 +8,6 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-# Load your trained HAR model
 model = joblib.load("trained_model.pkl")
 
 BUFFER = []
@@ -39,7 +38,7 @@ def udp_listener():
     while True:
         data, addr = sock.recvfrom(4096)
         try:
-            # Decode JSON from Sensagram
+            
             json_data = json.loads(data.decode())
             acc_values = json_data.get("values")
             if acc_values:
@@ -56,10 +55,9 @@ def udp_listener():
         except Exception as e:
             print("Error:", e)
 
-# Start UDP listener in a separate daemon thread
+
 threading.Thread(target=udp_listener, daemon=True).start()
 
-# FastAPI endpoints
 @app.get("/")
 def home():
     return {"message": "HAR Backend Running!"}
