@@ -1,0 +1,13 @@
+```gitignore
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
